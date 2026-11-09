@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arroz con pollo de la casa · ChefCollab</title>
+  <link rel="stylesheet" href="Style/detalle-receta.css">
+</head>
+<body>
+
+<input type="checkbox" id="chef_check_toggle" style="display: none;">
+<header class="chef_mobile_bar" style="background: #174438; color: white; padding: 12px 20px; align-items: center; gap: 15px; border-bottom: 1px solid #dedbd2;">
+    <label for="chef_check_toggle" style="font-size: 24px; color: white; cursor: pointer; line-height: 1;">☰</label>
+    <h2 style="font-size: 18px; margin: 0; font-family: Georgia, serif; color: white;">ChefCollab</h2>
+</header>
+
+<!-- Sprite de íconos de trazo (originales) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3h10a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h10"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 7H6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M9.5 17h5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<!-- Sidebar -->
+<aside class="sidebar" aria-label="Barra lateral">
+  <a class="brand" href="detalle-receta.html" aria-label="ChefCollab, inicio">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 10a4 4 0 0 1 1-7.9A5 5 0 0 1 16.8 3 4 4 0 0 1 18 10v10H6Z"/>
+        <path d="M6 15h12M9 20v-5M15 20v-5"/>
+      </svg>
+    </span>
+    <span class="brand-name">ChefCollab</span>
+  </a>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav-group">
+      <p class="nav-label">Navegación general</p>
+      <a class="nav-item" href="receta-nueva.html"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Crear receta</a>
+      <a class="nav-item" href="validacion-recetas.html"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Validación</a>
+      <a class="nav-item" href="buscador.html"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Buscador</a>
+      <a class="nav-item is-active" href="detalle-receta.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Detalle de receta</a>
+      <a class="nav-item" href="planificador.html"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Menú semanal</a>
+      <a class="nav-item" href="retos.html"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>Retos y ranking</a>
+    </div>
+  </nav>
+
+  <div class="tip">
+    <span class="tip-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+    <strong>Consejo de la semana</strong>
+    <p>Guarda las cáscaras de vegetales para preparar tu propio caldo.</p>
+  </div>
+</aside>
+
+<div class="main">
+  <main class="content">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="titulo-receta">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1647482770214-45ac3b15d70c?auto=format&fit=crop&w=1600&q=88" alt="Sartén con arroz con pollo y ensalada fresca sobre una mesa de madera">
+        <span class="photo-credit">Foto ilustrativa · Unsplash</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-tags eyebrow"><span>Plato fuerte</span><i></i><span>Dificultad media</span></div>
+        <h1 id="titulo-receta">Arroz con pollo de la casa</h1>
+        <p class="hero-intro">Una receta familiar, sabrosa y rendidora, con el toque justo de achiote y culantro fresco.</p>
+
+        <div class="author">
+          <span class="avatar avatar-forest" aria-hidden="true">CR</span>
+          <div><small>Receta de</small><strong>Chef Carlos Rojas</strong></div>
+          <span class="validated"><svg class="icon icon-sm" style="width:12px;height:12px" aria-hidden="true"><use href="#i-check"/></svg>Validada por chef</span>
+        </div>
+
+        <div class="facts">
+          <div class="fact">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <div><strong>55 min</strong><small>Tiempo total</small></div>
+          </div>
+          <div class="fact">
+            <svg class="hat" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 10a4 4 0 0 1 1-7.9A5 5 0 0 1 16.8 3 4 4 0 0 1 18 10v10H6Z"/>
+              <path d="M6 15h12M9 20v-5M15 20v-5"/>
+            </svg>
+            <div><strong id="hero-porciones">4</strong><small>Porciones</small></div>
+          </div>
+          <div class="fact">
+            <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>
+            <div><strong>Intermedia</strong><small>Dificultad</small></div>
+          </div>
+        </div>
+
+        <div class="rating">
+          <div class="stars" id="stars" role="group" aria-label="Valora esta receta">
+            <button type="button" class="on" data-v="1" aria-label="1 estrella">★</button>
+            <button type="button" class="on" data-v="2" aria-label="2 estrellas">★</button>
+            <button type="button" class="on" data-v="3" aria-label="3 estrellas">★</button>
+            <button type="button" class="on" data-v="4" aria-label="4 estrellas">★</button>
+            <button type="button" data-v="5" aria-label="5 estrellas">★</button>
+          </div>
+          <b>4.0</b><span>128 valoraciones</span>
+          <span id="mi-valoracion" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="receta-nueva.html">Crear mi versión <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          <button class="btn btn-secondary fav" id="fav" type="button" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Guardar en favoritas</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contenido + Aside-->
+    <div class="layout">
+      <div>
+
+        <!-- Ingredientes -->
+        <section class="card" aria-labelledby="h-ingredientes">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">Todo lo que necesitas</span>
+              <h2 id="h-ingredientes">Ingredientes</h2>
+            </div>
+            <div class="portions">
+              <span id="lbl-porciones">Porciones</span>
+              <div class="seg" role="group" aria-labelledby="lbl-porciones">
+                <button type="button" data-portion="2" aria-pressed="false">2</button>
+                <button type="button" data-portion="4" class="is-active" aria-pressed="true">4</button>
+                <button type="button" data-portion="6" aria-pressed="false">6</button>
+                <button type="button" data-portion="8" aria-pressed="false">8</button>
+              </div>
+            </div>
+          </div>
+          <ul class="ing-list">
+            <li class="ing" data-ing data-qty="2" data-cost="700" data-unit="taza|tazas">
+              <span class="ing-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="ing-name">Arroz blanco</span><span class="ing-qty">2 tazas</span><span class="ing-cost">₡700</span>
+            </li>
+            <li class="ing" data-ing data-qty="500" data-cost="3200" data-unit="g">
+              <span class="ing-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="ing-name">Pechuga de pollo</span><span class="ing-qty">500 g</span><span class="ing-cost">₡3,200</span>
+            </li>
+            <li class="ing" data-ing data-qty="1" data-cost="450" data-unit="unidad|unidades">
+              <span class="ing-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="ing-name">Chile dulce rojo</span><span class="ing-qty">1 unidad</span><span class="ing-cost">₡450</span>
+            </li>
+            <li class="ing" data-ing data-qty="0.5" data-cost="280" data-unit="unidad|unidades">
+              <span class="ing-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="ing-name">Cebolla</span><span class="ing-qty">0.5 unidad</span><span class="ing-cost">₡280</span>
+            </li>
+            <li class="ing" data-ing data-qty="1" data-cost="650" data-unit="taza|tazas">
+              <span class="ing-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="ing-name">Arvejas</span><span class="ing-qty">1 taza</span><span class="ing-cost">₡650</span>
+            </li>
+            <li class="ing" data-ing data-qty="3" data-cost="520" data-unit="taza|tazas">
+              <span class="ing-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="ing-name">Caldo de pollo</span><span class="ing-qty">3 tazas</span><span class="ing-cost">₡520</span>
+            </li>
+            <li class="ing" data-ing data-qty="1" data-cost="600" data-unit="porción|porciones">
+              <span class="ing-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span class="ing-name">Achiote, culantro y especias</span><span class="ing-qty">1 porción</span><span class="ing-cost">₡600</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Preparación -->
+        <section aria-labelledby="h-pasos">
+          <div class="section-head">
+            <div><span class="eyebrow">Manos a la obra</span><h2 id="h-pasos">Preparación paso a paso</h2></div>
+            <span class="meta">6 pasos · 55 minutos</span>
+          </div>
+
+          <article class="step">
+            <span class="step-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Prepara los ingredientes</h3>
+              <p>Lava el arroz hasta que el agua salga clara. Corta el pollo en cubos medianos y pica finamente la cebolla, el chile dulce y el culantro.</p>
+              <span class="step-time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>10 min</span>
+            </div>
+            <img class="step-photo" src="https://images.unsplash.com/photo-1490990813269-10586274747f?auto=format&fit=crop&w=900&q=82" alt="Plato de arroz con vegetales picados">
+          </article>
+
+          <article class="step">
+            <span class="step-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Dora el pollo</h3>
+              <p>Calienta una cucharada de aceite en una olla amplia. Agrega el pollo, salpiméntalo y dóralo por todos sus lados.</p>
+              <span class="step-time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>8 min</span>
+            </div>
+            <img class="step-photo" src="https://images.unsplash.com/photo-1574215928106-e43f87f6b369?auto=format&fit=crop&w=900&q=82" alt="Arroz con pollo dorado en un recipiente de vidrio">
+          </article>
+
+          <article class="step">
+            <span class="step-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Sofríe los vegetales</h3>
+              <p>En la misma olla, cocina la cebolla y el chile dulce. Incorpora el achiote y mezcla hasta liberar sus aromas.</p>
+              <span class="step-time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>7 min</span>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-num" aria-hidden="true">04</span>
+            <div>
+              <h3>Integra el arroz</h3>
+              <p>Añade el arroz y revuelve durante dos minutos. Vierte el caldo caliente y ajusta la sal.</p>
+              <span class="step-time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>5 min</span>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-num" aria-hidden="true">05</span>
+            <div>
+              <h3>Cocina a fuego lento</h3>
+              <p>Devuelve el pollo a la olla, tapa y cocina a fuego bajo hasta que el arroz esté suave.</p>
+              <span class="step-time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>20 min</span>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-num" aria-hidden="true">06</span>
+            <div>
+              <h3>Termina y sirve</h3>
+              <p>Incorpora las arvejas y el culantro. Deja reposar cinco minutos antes de servir.</p>
+              <span class="step-time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>5 min</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Versiones -->
+        <section aria-labelledby="h-versiones">
+          <div class="section-head">
+            <div><span class="eyebrow">Inspírate en la comunidad</span><h2 id="h-versiones">Versiones de esta receta</h2></div>
+            <a class="link-more" href="#">Ver las 12 versiones <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          </div>
+          <div class="versions">
+            <article class="version">
+              <img src="https://images.unsplash.com/photo-1710425190785-1bf888cf24e9?auto=format&fit=crop&w=700&q=82" alt="Arroz amarillo con arvejas">
+              <div class="version-body">
+                <span class="pill pill-terracotta">Más saludable</span>
+                <h3>Con arroz integral y vegetales</h3>
+                <p class="by">por <b>Ana Lucía M.</b> · derivada de esta receta</p>
+                <p class="meta">4.8 ★ · ₡1,260 por porción</p>
+              </div>
+            </article>
+            <article class="version">
+              <img src="https://images.unsplash.com/photo-1653981608672-aea09b857b20?auto=format&fit=crop&w=700&q=82" alt="Arroz con pollo estilo caribeño">
+              <div class="version-body">
+                <span class="pill pill-olive">Toque picante</span>
+                <h3>Arroz con pollo estilo caribeño</h3>
+                <p class="by">por <b>Diego V.</b> · derivada de esta receta</p>
+                <p class="meta">4.6 ★ · ₡1,480 por porción</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Comentarios -->
+        <section class="card" style="margin-top:42px" aria-labelledby="h-comentarios">
+          <div class="card-head" style="margin-bottom:14px">
+            <h2 id="h-comentarios">Comentarios <span class="muted" id="n-comentarios" style="font-family:'DM Sans',sans-serif;font-size:16px;letter-spacing:0">36</span></h2>
+          </div>
+          <div id="lista-comentarios">
+            <article class="comment">
+              <span class="avatar avatar-sm" aria-hidden="true">LP</span>
+              <div>
+                <strong>Laura P.</strong><time>hace 2 días</time>
+                <p>Quedó delicioso y rindió para toda la familia. Le agregué un poco más de culantro y fue un éxito.</p>
+              </div>
+            </article>
+            <article class="comment">
+              <span class="avatar avatar-sm" aria-hidden="true">JM</span>
+              <div>
+                <strong>José M.</strong><time>hace 1 semana</time>
+                <p>Seguí el consejo de no remover el arroz y quedó suelto y perfecto. ¡Gracias por compartirla!</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Aside -->
+      <aside class="aside" aria-label="Presupuesto y consejo del chef">
+        <section class="budget" aria-label="Presupuesto estimado">
+          <span class="label-up">Presupuesto estimado</span>
+          <span class="amount" id="total">₡6,400</span>
+          <span class="per" id="por-porcion">₡1,600 por porción</span>
+          <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Precios promedio actualizados</p>
+        </section>
+        <section class="secret" aria-label="El secreto del chef">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <h3>El secreto del chef</h3>
+          <blockquote>
+            <p>No remuevas el arroz una vez que agregues el caldo. Así conservará una textura suelta y perfecta.</p>
+            <footer><span class="avatar avatar-forest avatar-sm" aria-hidden="true">CR</span>Chef Carlos Rojas</footer>
+          </blockquote>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

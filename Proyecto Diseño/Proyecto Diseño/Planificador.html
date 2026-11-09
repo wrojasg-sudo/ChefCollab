@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style/estilos.css">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <title>ChefCollab - Planificador de Menús</title>
+</head>
+<body>
+    
+    <header class="chef_mobile_bar">
+        <label for="chef_check_toggle" class="chef_hamburguesa_btn">
+            <i class="bx bx-menu"></i>
+        </label>
+        <h2>ChefCollab</h2>
+    </header>
+
+    <div class="chef_layout_principal">
+        <input type="checkbox" id="chef_check_toggle">
+
+        <aside class="chef_sidebar">
+            <div class="chef_logo_area">
+                <h2>ChefCollab</h2>
+            </div>
+            <ul class="chef_nav_links">
+                <li><a href="receta-nueva.html"><i class="bx bx-plus-circle"></i> Crear Receta </a></li>
+                <li><a href="validacion-recetas.html"><i class="bx bx-check-shield"></i> Validación </a></li>
+                <li><a href="buscador.html"><i class="bx bx-search"></i> Buscador </a></li>
+                <li><a href="detalle-receta.html"><i class="bx bx-home"></i> Detalle de Receta </a></li>
+                <li><a href="planificador.html" class="activo"><i class="bx bx-calendar"></i> Menú Semanal </a></li>
+                <li><a href="retos.html"><i class="bx bx-trophy"></i> Retos y Ranking </a></li>
+            </ul>
+        </aside>
+
+        <!-- Contenido principal del Planificador -->
+        <main class="chef_contenido">
+            <div class="chef_seccion_header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <span class="chef_subtitulo_gris">PLANIFICADOR DE MENÚS SEMANALES</span>
+                    <h1 class="chef_titulo_seccion">Planificador de Menús</h1>
+                    <p style="font-size: 13px; color: #666;">Organiza tus comidas, controla tu presupuesto y genera tu lista de compras automáticamente.</p>
+                </div>
+                <!-- Resumen de presupuesto superior -->
+                <div style="display: flex; gap: 10px;">
+                    <div class="chef_caja_blanca" style="padding: 10px 15px; margin-bottom: 0; text-align: center;">
+                        <span style="font-size: 9px; color: #777; display: block; font-weight: bold;">PRESUPUESTO</span>
+                        <strong style="font-size: 14px; color: var(--forest-deep);">₡35,000</strong>
+                    </div>
+                    <div class="chef_caja_blanca" style="padding: 10px 15px; margin-bottom: 0; text-align: center;">
+                        <span style="font-size: 9px; color: #777; display: block; font-weight: bold;">GASTADO</span>
+                        <strong style="font-size: 14px; color: var(--terracotta);">₡22,750</strong>
+                    </div>
+                    <div class="chef_caja_blanca" style="padding: 10px 15px; margin-bottom: 0; text-align: center;">
+                        <span style="font-size: 9px; color: #777; display: block; font-weight: bold;">DISPONIBLE</span>
+                        <strong style="font-size: 14px; color: var(--olive);">₡12,250</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenedor general en dos columnas -->
+            <div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;">
+                
+                <!-- Columna Izquierda: Planificador semanal -->
+                <div style="flex: 1; min-width: 300px;">
+                    
+                    <!-- Barra de navegación de semanas y filtros -->
+                    <div class="chef_caja_blanca" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 15px 20px;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <button class="chef_btn_secundario" style="padding: 6px 10px; font-size: 12px;"><i class="bx bx-chevron-left"></i></button>
+                            <span style="font-weight: bold; font-size: 13px;">SEMANA DEL 12 – 18 Oct, 2026</span>
+                            <button class="chef_btn_secundario" style="padding: 6px 10px; font-size: 12px;"><i class="bx bx-chevron-right"></i></button>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="chef_btn_secundario" style="padding: 6px 12px; font-size: 12px;"><i class="bx bx-edit"></i> Editar presupuesto</button>
+                            <button class="chef_btn_primario" style="padding: 6px 12px; font-size: 12px;"><i class="bx bx-sparkles"></i> Autocompletar menú</button>
+                        </div>
+                    </div>
+
+                    <!-- Filtros de etiquetas -->
+                    <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                        <span style="background: var(--forest); color: white; padding: 4px 12px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;">Todas</span>
+                        <span style="background: white; border: 1px solid var(--line); padding: 4px 12px; border-radius: 6px; font-size: 11px; cursor: pointer;">Vegetariano</span>
+                        <span style="background: white; border: 1px solid var(--line); padding: 4px 12px; border-radius: 6px; font-size: 11px; cursor: pointer;">Sin gluten</span>
+                        <span style="background: white; border: 1px solid var(--line); padding: 4px 12px; border-radius: 6px; font-size: 11px; cursor: pointer;">Bajo en sodio</span>
+                        <span style="background: white; border: 1px solid var(--line); padding: 4px 12px; border-radius: 6px; font-size: 11px; cursor: pointer;">Alta proteína</span>
+                    </div>
+
+                    <!-- Bloque de Días de la Semana -->
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        
+                        <!-- Lunes -->
+                        <div class="chef_caja_blanca" style="margin-bottom: 0; padding: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px;">
+                                <strong style="font-size: 14px; color: var(--forest-deep);"><span style="background: var(--forest); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-right: 8px;">12</span> Lunes</strong>
+                                <span style="font-size: 12px; font-weight: bold; color: var(--muted);">₡3,200</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; font-size: 12px;">
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">DESAYUNO</span>
+                                    Gallo pinto con huevo
+                                </div>
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">ALMUERZO</span>
+                                    Casado con pollo
+                                </div>
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">CENA</span>
+                                    Sopa de verduras
+                                </div>
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">MERIENDA</span>
+                                    Frutas picadas
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Martes -->
+                        <div class="chef_caja_blanca" style="margin-bottom: 0; padding: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px;">
+                                <strong style="font-size: 14px; color: var(--forest-deep);"><span style="background: var(--forest); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-right: 8px;">13</span> Martes</strong>
+                                <span style="font-size: 12px; font-weight: bold; color: var(--muted);">₡3,500</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; font-size: 12px;">
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">DESAYUNO</span>
+                                    Pancakes integrales
+                                </div>
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">ALMUERZO</span>
+                                    Arroz con mariscos
+                                </div>
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">CENA</span>
+                                    Ensalada César
+                                </div>
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">MERIENDA</span>
+                                    Yogur con granola
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Miércoles -->
+                        <div class="chef_caja_blanca" style="margin-bottom: 0; padding: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px;">
+                                <strong style="font-size: 14px; color: var(--forest-deep);"><span style="background: var(--forest); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-right: 8px;">14</span> Miércoles</strong>
+                                <span style="font-size: 12px; font-weight: bold; color: var(--muted);">₡3,100</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; font-size: 12px;">
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">DESAYUNO</span>
+                                    Tostadas con aguacate
+                                </div>
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">ALMUERZO</span>
+                                    Pasta al pesto
+                                </div>
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">CENA</span>
+                                    Wrap de pollo
+                                </div>
+                                <div style="background: var(--paper); padding: 8px; border-radius: 6px; border: 1px solid var(--line);">
+                                    <span style="font-size: 9px; color: var(--muted); font-weight: bold; display: block;">MERIENDA</span>
+                                    Batido verde
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Lista de compras generada automáticamente -->
+                <div class="chef_caja_blanca" style="width: 320px; flex-shrink: 0; padding: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h3 style="font-size: 16px;"><i class="bx bx-cart"></i> Lista de compras</h3>
+                        <span style="font-size: 10px; background: var(--terracotta-soft); color: var(--terracotta); padding: 2px 6px; border-radius: 4px; font-weight: bold;">AUTO</span>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                        <button class="chef_btn_primario" style="flex: 1; font-size: 12px; padding: 8px;"><i class="bx bx-export"></i> Exportar</button>
+                        <button class="chef_btn_secundario" style="padding: 8px 12px;"><i class="bx bx-share-alt"></i></button>
+                        <button class="chef_btn_secundario" style="padding: 8px 12px;"><i class="bx bx-plus"></i></button>
+                    </div>
+
+                    <!-- Progreso de compra -->
+                    <div style="margin-bottom: 15px; font-size: 11px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--muted);">
+                            <span>Progreso de compra</span>
+                            <span>14 de 23</span>
+                        </div>
+                        <div style="width: 100%; background: var(--line); height: 6px; border-radius: 3px; overflow: hidden;">
+                            <div style="width: 61%; background: var(--olive); height: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Categoría: Proteínas -->
+                    <div style="margin-bottom: 12px;">
+                        <span style="font-size: 11px; font-weight: bold; color: var(--forest-deep); display: block; margin-bottom: 6px; border-bottom: 1px solid var(--line); padding-bottom: 3px;">Proteínas (5)</span>
+                        <ul style="font-size: 12px; display: flex; flex-direction: column; gap: 6px;">
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" checked style="accent-color: var(--olive); margin-right: 6px;"> Pechuga de pollo</label> <span style="color: var(--muted); font-size: 11px;">1 kg</span></li>
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" checked style="accent-color: var(--olive); margin-right: 6px;"> Carne molida de res</label> <span style="color: var(--muted); font-size: 11px;">500 g</span></li>
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" style="accent-color: var(--olive); margin-right: 6px;"> Filete de pescado</label> <span style="color: var(--muted); font-size: 11px;">600 g</span></li>
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" checked style="accent-color: var(--olive); margin-right: 6px;"> Huevos</label> <span style="color: var(--muted); font-size: 11px;">12 uds</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Categoría: Frutas y verduras -->
+                    <div style="margin-bottom: 12px;">
+                        <span style="font-size: 11px; font-weight: bold; color: var(--forest-deep); display: block; margin-bottom: 6px; border-bottom: 1px solid var(--line); padding-bottom: 3px;">Frutas y verduras (8)</span>
+                        <ul style="font-size: 12px; display: flex; flex-direction: column; gap: 6px;">
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" checked style="accent-color: var(--olive); margin-right: 6px;"> Tomate</label> <span style="color: var(--muted); font-size: 11px;">6 uds</span></li>
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" checked style="accent-color: var(--olive); margin-right: 6px;"> Cebolla</label> <span style="color: var(--muted); font-size: 11px;">4 uds</span></li>
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" style="accent-color: var(--olive); margin-right: 6px;"> Lechuga romana</label> <span style="color: var(--muted); font-size: 11px;">2 uds</span></li>
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" checked style="accent-color: var(--olive); margin-right: 6px;"> Aguacate</label> <span style="color: var(--muted); font-size: 11px;">4 uds</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Categoría: Granos y cereales -->
+                    <div style="margin-bottom: 12px;">
+                        <span style="font-size: 11px; font-weight: bold; color: var(--forest-deep); display: block; margin-bottom: 6px; border-bottom: 1px solid var(--line); padding-bottom: 3px;">Granos y cereales (6)</span>
+                        <ul style="font-size: 12px; display: flex; flex-direction: column; gap: 6px;">
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" checked style="accent-color: var(--olive); margin-right: 6px;"> Arroz</label> <span style="color: var(--muted); font-size: 11px;">2 kg</span></li>
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" checked style="accent-color: var(--olive); margin-right: 6px;"> Frijoles negros</label> <span style="color: var(--muted); font-size: 11px;">1 kg</span></li>
+                            <li style="display: flex; justify-content: space-between; align-items: center;"><label><input type="checkbox" style="accent-color: var(--olive); margin-right: 6px;"> Pasta integral</label> <span style="color: var(--muted); font-size: 11px;">500 g</span></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>

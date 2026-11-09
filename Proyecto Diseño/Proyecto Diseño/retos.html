@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style/estilos.css">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <title>ChefCollab - Retos y ranking</title>
+</head>
+<body>
+
+    <header class="chef_mobile_bar">
+        <label for="chef_check_toggle" class="chef_hamburguesa_btn">
+            <i class="bx bx-menu"></i>
+        </label>
+        <h2>ChefCollab</h2>
+    </header>
+
+    <div class="chef_layout_principal">
+        <input type="checkbox" id="chef_check_toggle">
+
+        <aside class="chef_sidebar">
+            <div class="chef_logo_area">
+                <h2>ChefCollab</h2>
+            </div>
+            <ul class="chef_nav_links">
+                <li><a href="receta-nueva.html"><i class="bx bx-plus-circle"></i> Crear Receta </a></li>
+                <li><a href="validacion-recetas.html"><i class="bx bx-check-shield"></i> Validación </a></li>
+                <li><a href="buscador.html"><i class="bx bx-search"></i> Buscador </a></li>
+                <li><a href="detalle-receta.html"><i class="bx bx-home"></i> Detalle de Receta </a></li>
+                <li><a href="planificador.html"><i class="bx bx-calendar"></i> Menú Semanal </a></li>
+                <li><a href="retos.html" class="activo"><i class="bx bx-trophy"></i> Retos y Ranking </a></li>
+            </ul>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="chef_contenido">
+            
+            <!-- Sección de bienvenida -->
+            <div class="chef_seccion_header">
+                <span class="chef_subtitulo_gris">COMUNIDAD CHEFCOLLAB</span>
+                <h1 class="chef_titulo_seccion">Retos y ranking</h1>
+                <p style="font-size: 13px; color: var(--muted);">Participa en retos de cocina, comparte tus recetas y gana puntos.</p>
+            </div>
+
+            <!-- Resumen de estadísticas -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+                <div class="chef_caja_blanca" style="margin-bottom: 0;">
+                    <p style="color: var(--muted); font-size: 12px;">Mis puntos</p>
+                    <h2 style="font-size: 26px; color: var(--forest-deep); margin: 6px 0 2px;">1.240</h2>
+                    <small style="color: var(--terracotta); font-weight: bold; font-size: 11px;">Este mes</small>
+                </div>
+                <div class="chef_caja_blanca" style="margin-bottom: 0;">
+                    <p style="color: var(--muted); font-size: 12px;">Retos en curso</p>
+                    <h2 style="font-size: 26px; color: var(--forest-deep); margin: 6px 0 2px;">2</h2>
+                    <small style="color: var(--terracotta); font-weight: bold; font-size: 11px;">Continúa participando</small>
+                </div>
+                <div class="chef_caja_blanca" style="margin-bottom: 0;">
+                    <p style="color: var(--muted); font-size: 12px;">Retos completados</p>
+                    <h2 style="font-size: 26px; color: var(--forest-deep); margin: 6px 0 2px;">4</h2>
+                    <small style="color: var(--terracotta); font-weight: bold; font-size: 11px;">¡Buen trabajo!</small>
+                </div>
+                <div class="chef_caja_blanca" style="margin-bottom: 0;">
+                    <p style="color: var(--muted); font-size: 12px;">Mi posición</p>
+                    <h2 style="font-size: 26px; color: var(--forest-deep); margin: 6px 0 2px;">#12</h2>
+                    <small style="color: var(--terracotta); font-weight: bold; font-size: 11px;">En la comunidad</small>
+                </div>
+            </div>
+
+            <!-- Reto principal -->
+            <section class="reto-principal" id="retos" style="padding: 28px; margin-bottom: 24px; border-radius: 13px; color: white; background: linear-gradient(90deg, rgba(23,77,58,.94), rgba(23,77,58,.55)), url('https://images.unsplash.com/photo-1506806732259-39c2d0268443?auto=format&fit=crop&w=1200&q=80') center/cover; box-shadow: var(--shadow);">
+                <span style="color: #f0c1a8; font-size: 10px; font-weight: bold; letter-spacing: 1.7px; text-transform: uppercase; display: block; margin-bottom: 6px;">RETO DEL MES</span>
+                <h2 style="color: white; font-family: 'Fraunces', Georgia, serif; font-size: 28px; margin-bottom: 8px;">El otoño se sirve en tu mesa</h2>
+                <p style="max-width: 600px; font-size: 13px; line-height: 1.5; margin-bottom: 12px; color: rgba(255,255,255,0.9);">Prepara una receta con ingredientes de temporada y compártela con la comunidad.</p>
+                <p style="color: #f4e9df; font-size: 11px; margin-bottom: 16px;">12 días restantes · 1.284 participantes · 400 puntos</p>
+                <a class="chef_btn_primario" href="#otros-retos">Participar en el reto</a>
+            </section>
+
+            <!-- Columnas (Ranking y Otros retos) -->
+            <div style="display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: start; flex-wrap: wrap;">
+                
+                <!-- Panel de Ranking -->
+                <div class="chef_caja_blanca" style="margin-bottom: 0;">
+                    <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 18px; margin-bottom: 4px; color: var(--forest-deep);">Ranking de la comunidad</h3>
+                    <p style="color: var(--muted); font-size: 12px; margin-bottom: 16px;">Los usuarios con más puntos este mes.</p>
+                    <ol style="padding-left: 20px; margin: 0 0 16px 0; font-size: 13px;">
+                        <li style="padding: 10px 4px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between;"><span>Lucía Martín</span><strong>2.840 pts</strong></li>
+                        <li style="padding: 10px 4px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between;"><span>Diego Ruiz</span><strong>2.590 pts</strong></li>
+                        <li style="padding: 10px 4px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between;"><span>Clara Soto</span><strong>2.200 pts</strong></li>
+                        <li style="padding: 10px 4px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between;"><span>Ana Muñoz</span><strong>1.980 pts</strong></li>
+                        <li style="padding: 10px 4px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between;"><span>Javier Ríos</span><strong>1.760 pts</strong></li>
+                        <li style="padding: 10px 8px; border-bottom: 1px solid var(--line); background: var(--sage-soft); border-radius: 6px; display: flex; justify-content: space-between; font-weight: bold;"><span>Marina García (Tú)</span><strong>1.240 pts</strong></li>
+                    </ol>
+                    <a class="chef_enlace_card" href="#" style="color: var(--terracotta); font-weight: bold; font-size: 12px; display: inline-flex; align-items: center; gap: 4px;">Ver ranking completo</a>
+                </div>
+
+                <!-- Panel de Otros Retos -->
+                <div class="chef_caja_blanca" id="otros-retos" style="margin-bottom: 0;">
+                    <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 18px; margin-bottom: 16px; color: var(--forest-deep);">Otros retos disponibles</h3>
+                    
+                    <!-- Reto 1 -->
+                    <div style="display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); align-items: center; margin-bottom: 14px;">
+                        <div style="height: 100px; border-radius: 8px; background: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80') center/cover;"></div>
+                        <div>
+                            <h4 style="font-size: 15px; color: var(--forest-deep); margin-bottom: 4px;">Aquí no se tira nada</h4>
+                            <p style="color: var(--muted); font-size: 11px; line-height: 1.4; margin-bottom: 6px;">Usa ingredientes que tienes en casa para crear una receta.</p>
+                            <small style="color: var(--terracotta); font-size: 10px; font-weight: bold; display: block; margin-bottom: 8px;">5 días restantes · 200 puntos</small>
+                            <a class="chef_btn_secundario" href="#" style="padding: 5px 12px; font-size: 11px; display: inline-block;">Ver reto</a>
+                        </div>
+                    </div>
+
+                    <!-- Reto 2 -->
+                    <div style="display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: center;">
+                        <div style="height: 100px; border-radius: 8px; background: url('https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=500&q=80') center/cover;"></div>
+                        <div>
+                            <h4 style="font-size: 15px; color: var(--forest-deep); margin-bottom: 4px;">Pan hecho por ti</h4>
+                            <p style="color: var(--muted); font-size: 11px; line-height: 1.4; margin-bottom: 6px;">Prepara pan casero y comparte una foto de tu resultado.</p>
+                            <small style="color: var(--terracotta); font-size: 10px; font-weight: bold; display: block; margin-bottom: 8px;">8 días restantes · 300 puntos</small>
+                            <a class="chef_btn_secundario" href="#" style="padding: 5px 12px; font-size: 11px; display: inline-block;">Ver reto</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Panel de Mi Actividad -->
+            <div class="chef_caja_blanca" style="margin-top: 24px;">
+                <h3 style="font-family: 'Fraunces', Georgia, serif; font-size: 18px; margin-bottom: 8px; color: var(--forest-deep);">Mi actividad</h3>
+                <p style="color: var(--muted); font-size: 12px; margin-bottom: 4px;">Reto en curso: <strong style="color: var(--ink);">Pan hecho por ti</strong></p>
+                <p style="color: var(--muted); font-size: 12px; margin-bottom: 12px;">Has compartido 2 de 3 recetas para completar este reto.</p>
+                <div style="height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; max-width: 450px; margin-bottom: 6px;">
+                    <div style="height: 100%; width: 67%; background: var(--terracotta);"></div>
+                </div>
+                <small style="color: var(--muted); font-size: 11px;">Progreso: 67%</small>
+            </div>
+
+            <footer style="text-align: center; color: var(--muted); padding: 30px 15px 15px; font-size: 11px;">
+                ChefCollab · Comunidad de cocina
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

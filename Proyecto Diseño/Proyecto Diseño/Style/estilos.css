@@ -1,0 +1,500 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+
+:root {
+    --forest: #174d3a;
+    --forest-deep: #123d2e;
+    --forest-soft: #2a624e;
+    --cream: #f6f2ea;
+    --paper: #fffefa;
+    --white: #ffffff;
+    --terracotta: #c8664b;
+    --terracotta-dark: #ae513a;
+    --terracotta-soft: #f7e9e4;
+    --olive: #6f7f3f;
+    --sage: #dde5ce;
+    --sage-soft: #eef2e7;
+    --ink: #25312c;
+    --muted: #778079;
+    --line: #dedbd2;
+    --shadow: 0 12px 36px rgba(29, 51, 40, .08);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+#chef_check_toggle {
+    display: none;
+}
+
+
+.chef_mobile_bar {
+    display: none;
+    background-color: var(--forest);
+    color: var(--white);
+    padding: 12px 20px;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--line);
+}
+
+.chef_hamburguesa_btn {
+    font-size: 24px;
+    color: var(--white);
+    cursor: pointer;
+}
+
+/* Layout Principal con Sidebar Lateral */
+.chef_layout_principal {
+    display: flex;
+    min-height: 100vh;
+}
+
+.chef_sidebar {
+    width: 250px;
+    background-color: var(--forest);
+    color: var(--white);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+}
+
+/* Logo con icono de gorro de chef */
+.chef_logo_area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 83px;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, .11);
+    margin-bottom: 6px;
+}
+
+.chef_logo_area h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    color: var(--white);
+    margin: 0;
+}
+
+.chef_logo_area::before {
+    content: "";
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: #fff;
+    flex: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 10a4 4 0 0 1 1-7.9A5 5 0 0 1 16.8 3 4 4 0 0 1 18 10v10H6Z'/%3E%3Cpath d='M6 15h12M9 20v-5M15 20v-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.chef_nav_links {
+    list-style: none;
+    padding: 6px 0 16px;
+}
+
+.chef_nav_links li {
+    margin-bottom: 0;
+}
+
+.chef_nav_links a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    height: 42px;
+    padding: 0 18px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.chef_nav_links a:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--white);
+}
+
+
+.chef_nav_links a.activo {
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    font-weight: 700;
+}
+
+.chef_nav_links a.activo::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--terracotta);
+}
+
+/* Contenido Principal */
+.chef_contenido {
+    flex: 1;
+    padding: 34px;
+    overflow-y: auto;
+    max-width: 1440px;
+}
+
+.chef_seccion_header {
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+}
+
+.chef_subtitulo_gris {
+    font-size: 10px;
+    color: var(--terracotta);
+    letter-spacing: 1.7px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.chef_titulo_seccion {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(28px, 3vw, 36px);
+    color: var(--forest-deep);
+    letter-spacing: -.8px;
+    margin: 4px 0;
+    font-weight: 700;
+}
+
+/* Componentes comunes de tarjetas y cajas */
+.chef_caja_blanca {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.chef_fila_wireframe {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.chef_columna_mitad {
+    flex: 1;
+}
+
+.chef_label_form {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--forest-deep);
+    margin-bottom: 7px;
+}
+
+.chef_input_form {
+    width: 100%;
+    padding: 11px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--ink);
+    transition: border-color 0.15s, outline 0.15s;
+}
+
+.chef_input_form:focus {
+    border-color: var(--olive);
+    outline: 3px solid rgba(111, 127, 63, .11);
+}
+
+.chef_tabla_wireframe {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.chef_tabla_wireframe th, .chef_tabla_wireframe td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+.chef_tabla_wireframe th {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.chef_paso_instruccion {
+    background: var(--sage-soft);
+    padding: 14px;
+    border: 1px solid #d7dfc7;
+    border-radius: 99px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.chef_acciones_pie {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.chef_btn_primario {
+    background-color: var(--terracotta);
+    color: var(--white);
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.chef_btn_primario:hover {
+    background-color: var(--terracotta-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(174, 81, 58, .24);
+}
+
+.chef_btn_secundario {
+    background-color: var(--white);
+    color: var(--forest-deep);
+    padding: 11px 22px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.chef_btn_secundario:hover {
+    background-color: var(--sage-soft);
+    border-color: #cbd7bb;
+}
+
+/* Estilos específicos para Buscador */
+.chef_grid_resultados {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.chef_tarjeta_resultado {
+    background: var(--white);
+    width: calc(33.333% - 14px);
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.chef_tarjeta_resultado:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(29, 51, 40, 0.12);
+}
+
+.chef_contenedor_img_card {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    position: relative;
+    background: var(--sage);
+}
+
+.chef_contenedor_img_card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.chef_tarjeta_resultado:hover .chef_contenedor_img_card img {
+    transform: scale(1.06);
+}
+
+.chef_badge_match {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--olive);
+    color: var(--white);
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    z-index: 2;
+    text-transform: uppercase;
+}
+
+.chef_info_card {
+    padding: 16px;
+}
+
+.chef_info_card h4 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 17px;
+    color: var(--forest-deep);
+    margin-bottom: 6px;
+}
+
+.chef_info_card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.chef_enlace_card {
+    color: var(--terracotta);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.chef_enlace_card:hover {
+    color: var(--terracotta-dark);
+}
+
+/* Estilos para el Panel de Validación (Wireframe 2) */
+.chef_grid_validacion {
+    display: flex;
+    gap: 24px;
+}
+
+.chef_columna_lista {
+    flex: 1;
+}
+
+.chef_columna_detalle {
+    flex: 1.2;
+}
+
+.chef_imagen_detalle_receta {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 14px;
+}
+
+.chef_lista_items {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.chef_lista_items li {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.15s;
+}
+
+.chef_lista_items li:hover {
+    background-color: var(--sage-soft);
+}
+
+.chef_lista_items li.activo {
+    background-color: var(--sage-soft);
+    font-weight: 700;
+    border-left: 4px solid var(--terracotta);
+}
+
+.chef_textarea_nota {
+    width: 100%;
+    height: 90px;
+    padding: 11px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--ink);
+    margin-top: 6px;
+    resize: vertical;
+}
+
+.chef_textarea_nota:focus {
+    border-color: var(--olive);
+    outline: 3px solid rgba(111, 127, 63, .11);
+}
+
+/* Responsive  */
+@media(max-width: 760px) {
+    .chef_mobile_bar {
+        display: flex;
+    }
+
+    .chef_sidebar {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 75%;
+        height: calc(100vh - 60px);
+        transition: left 0.3s ease;
+        z-index: 1000;
+        box-shadow: 8px 0 24px rgba(0,0,0,0.15);
+    }
+
+    #chef_check_toggle:checked ~ .chef_sidebar {
+        left: 0;
+    }
+
+    .chef_fila_wireframe, .chef_grid_resultados, .chef_grid_validacion {
+        flex-direction: column;
+    }
+
+    .chef_tarjeta_resultado {
+        width: 100%;
+    }
+
+    .chef_contenido {
+        padding: 20px;
+    }
+}

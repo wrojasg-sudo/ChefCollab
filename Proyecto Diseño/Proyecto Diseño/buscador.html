@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style/estilos.css">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <title>ChefCollab - Buscador</title>
+</head>
+<body>
+    <header class="chef_mobile_bar">
+        <label for="chef_check_toggle" class="chef_hamburguesa_btn">
+            <i class="bx bx-menu"></i>
+        </label>
+        <h2>ChefCollab</h2>
+    </header>
+
+    <div class="chef_layout_principal">
+        <input type="checkbox" id="chef_check_toggle">
+
+        <aside class="chef_sidebar">
+            <div class="chef_logo_area">
+                <h2>ChefCollab</h2>
+            </div>
+            <ul class="chef_nav_links">
+                <li><a href="receta-nueva.html"><i class="bx bx-plus-circle"></i> Crear Receta </a></li>
+                <li><a href="validacion-recetas.html"><i class="bx bx-check-shield"></i> Validación </a></li>
+                <li><a href="buscador.html" class="activo"><i class="bx bx-search"></i> Buscador </a></li>
+                <li><a href="detalle-receta.html"><i class="bx bx-home"></i> Detalle de Receta </a></li>
+                <li><a href="planificador.html"><i class="bx bx-calendar"></i> Menú Semanal </a></li>
+                <li><a href="retos.html"><i class="bx bx-trophy"></i> Retos y Ranking </a></li>
+            </ul>
+        </aside>
+
+        <main class="chef_contenido">
+            <div class="chef_seccion_header">
+                <span class="chef_subtitulo_gris">SMART RECIPE DISCOVERY</span>
+                <h1 class="chef_titulo_seccion">What's in your fridge?</h1>
+                <p style="font-size: 13px; color: #666;">Find delicious recipes with the ingredients you have on hand.</p>
+            </div>
+
+            <!-- Caja de búsqueda -->
+            <div class="chef_caja_blanca">
+                <input type="text" class="chef_input_form" placeholder="Chicken, Tomato, Garlic, Onion...">
+            </div>
+
+            <!-- Cuadros de recetas con imágenes cuadradas perfectas y mismo tamaño -->
+            <div class="chef_grid_resultados">
+                <!-- Receta 1 -->
+                <div class="chef_tarjeta_resultado">
+                    <div class="chef_contenedor_img_card">
+                        <span class="chef_badge_match">92% match</span>
+                        <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=400&q=80" alt="Receta">
+                    </div>
+                    <div class="chef_info_card">
+                        <h4>Tuscan Chicken Skillet</h4>
+                        <p>$4.20 per serving</p>
+                        <a href="index.html" class="chef_enlace_card">View recipe</a>
+                    </div>
+                </div>
+
+                <!-- Receta 2 -->
+                <div class="chef_tarjeta_resultado">
+                    <div class="chef_contenedor_img_card">
+                        <span class="chef_badge_match">88% match</span>
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=400&q=80" alt="Receta">
+                    </div>
+                    <div class="chef_info_card">
+                        <h4>One-pan Herb Chicken</h4>
+                        <p>$4.60 per serving</p>
+                        <a href="index.html" class="chef_enlace_card">View recipe</a>
+                    </div>
+                </div>
+
+                <!-- Receta 3 -->
+                <div class="chef_tarjeta_resultado">
+                    <div class="chef_contenedor_img_card">
+                        <span class="chef_badge_match">80% match</span>
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80" alt="Receta">
+                    </div>
+                    <div class="chef_info_card">
+                        <h4>Roasted Tomato Pasta</h4>
+                        <p>$2.80 per serving</p>
+                        <a href="index.html" class="chef_enlace_card">View recipe</a>
+                    </div>
+                </div>
+
+                <!-- Receta 4 -->
+                <div class="chef_tarjeta_resultado" style="margin-top: 15px;">
+                    <div class="chef_contenedor_img_card">
+                        <span class="chef_badge_match">75% match</span>
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" alt="Receta">
+                    </div>
+                    <div class="chef_info_card">
+                        <h4>Garden Fresh Salad</h4>
+                        <p>$2.10 per serving</p>
+                        <a href="index.html" class="chef_enlace_card">View recipe</a>
+                    </div>
+                </div>
+
+                <!-- Receta 5 -->
+                <div class="chef_tarjeta_resultado" style="margin-top: 15px;">
+                    <div class="chef_contenedor_img_card">
+                        <span class="chef_badge_match">70% match</span>
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80" alt="Receta">
+                    </div>
+                    <div class="chef_info_card">
+                        <h4>Artisan Mushroom Pizza</h4>
+                        <p>$5.00 per serving</p>
+                        <a href="index.html" class="chef_enlace_card">View recipe</a>
+                    </div>
+                </div>
+
+                <!-- Receta 6 -->
+                <div class="chef_tarjeta_resultado" style="margin-top: 15px;">
+                    <div class="chef_contenedor_img_card">
+                        <span class="chef_badge_match">65% match</span>
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=400&q=80" alt="Receta">
+                    </div>
+                    <div class="chef_info_card">
+                        <h4>Golden Harvest Soup</h4>
+                        <p>$3.15 per serving</p>
+                        <a href="index.html" class="chef_enlace_card">View recipe</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

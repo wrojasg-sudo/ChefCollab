@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style/estilos.css">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <title>ChefCollab - Validación</title>
+</head>
+<body>
+ 
+    <header class="chef_mobile_bar">
+        <label for="chef_check_toggle" class="chef_hamburguesa_btn">
+            <i class="bx bx-menu"></i>
+        </label>
+        <h2>ChefCollab</h2>
+    </header>
+
+    <div class="chef_layout_principal">
+        <input type="checkbox" id="chef_check_toggle">
+
+        <aside class="chef_sidebar">
+            <div class="chef_logo_area">
+                <h2>ChefCollab</h2>
+            </div>
+            <ul class="chef_nav_links">
+                <li><a href="receta-nueva.html"><i class="bx bx-plus-circle"></i> Crear Receta </a></li>
+                <li><a href="validacion-recetas.html" class="activo"><i class="bx bx-check-shield"></i> Validación </a></li>
+                <li><a href="buscador.html"><i class="bx bx-search"></i> Buscador </a></li>
+                <li><a href="detalle-receta.html"><i class="bx bx-home"></i> Detalle de Receta </a></li>
+                <li><a href="planificador.html"><i class="bx bx-calendar"></i> Menú Semanal </a></li>
+                <li><a href="retos.html"><i class="bx bx-trophy"></i> Retos y Ranking </a></li>
+            </ul>
+        </aside>
+
+        <main class="chef_contenido">
+            <div class="chef_seccion_header">
+                <span class="chef_subtitulo_gris">COMMUNITY KITCHEN</span>
+                <h1 class="chef_titulo_seccion">Recipe review</h1>
+                <p style="font-size: 13px; color: #666;">Validate community submissions and ensure quality.</p>
+            </div>
+
+            <!-- Contenedor principal dividido con la lista y el detalle -->
+            <div class="chef_grid_validacion">
+                <!-- Columna Izquierda: Lista de recetas enviadas -->
+                <div class="chef_caja_blanca chef_columna_lista">
+                    <h3>Submitted recipes (03)</h3>
+                    <ul class="chef_lista_items">
+                        <li>Charred Cauliflower <span style="color: orange;">Pending</span></li>
+                        <li class="activo">Wild Mushroom Risotto <span style="color: green;">Reviewing</span></li>
+                        <li>Coconut Lentil Curry <span style="color: blue;">Approved</span></li>
+                    </ul>
+                </div>
+
+                <!-- Columna Derecha: Imagen, Ingredientes, Métodos y Notas -->
+                <div class="chef_caja_blanca chef_columna_detalle">
+                    <h3 style="margin-bottom: 8px;">Wild Mushroom Risotto</h3>
+                    
+                    <!-- Imagen de la receta -->
+                    <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=600&q=80" alt="Risotto" class="chef_imagen_detalle_receta">
+
+                    <h4 style="font-size: 14px; color: #1e3d2f; margin-top: 10px;">Ingredientes</h4>
+                    <p style="font-size: 12px; color: #555; margin-bottom: 8px;">Arroz arborio, caldo de vegetales, setas silvestres, queso parmesano, mantequilla.</p>
+
+                    <h4 style="font-size: 14px; color: #1e3d2f; margin-top: 10px;">Método de preparación</h4>
+                    <p style="font-size: 12px; color: #555; margin-bottom: 10px;">1. Calentar el caldo. 2. Sofreír setas y arroz. 3. Agregar el caldo poco a poco removiendo constantemente.</p>
+
+                    <h4 style="font-size: 14px; color: #1e3d2f; margin-top: 10px;">Reviewer notes</h4>
+                    <textarea class="chef_textarea_nota" placeholder="Añade comentarios constructivos sobre ingredientes o métodos..."></textarea>
+
+                    <div class="chef_acciones_pie" style="margin-top: 15px;">
+                        <button class="chef_btn_secundario">Solicitar Cambios</button>
+                        <button class="chef_btn_primario">Aprobar Receta</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

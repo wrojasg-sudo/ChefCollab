@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style/estilos.css">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <title>ChefCollab - Crear Receta</title>
+</head>
+<body>
+
+    <header class="chef_mobile_bar">
+        <label for="chef_check_toggle" class="chef_hamburguesa_btn">
+            <i class="bx bx-menu"></i>
+        </label>
+        <h2>ChefCollab</h2>
+    </header>
+
+    <div class="chef_layout_principal">
+        <input type="checkbox" id="chef_check_toggle">
+
+        <aside class="chef_sidebar">
+            <div class="chef_logo_area">
+                <h2>ChefCollab</h2>
+            </div>
+            <ul class="chef_nav_links">
+                <li><a href="receta-nueva.html" class="activo"><i class="bx bx-plus-circle"></i> Crear Receta </a></li>
+                <li><a href="validacion-recetas.html"><i class="bx bx-check-shield"></i> Validación </a></li>
+                <li><a href="buscador.html"><i class="bx bx-search"></i> Buscador </a></li>
+                <li><a href="detalle-receta.html"><i class="bx bx-home"></i> Detalle de Receta </a></li>
+                <li><a href="planificador.html"><i class="bx bx-calendar"></i> Menú Semanal </a></li>
+                <li><a href="retos.html"><i class="bx bx-trophy"></i> Retos y Ranking </a></li>
+            </ul>
+        </aside>
+
+        <main class="chef_contenido">
+            <div class="chef_seccion_header">
+                <span class="chef_subtitulo_gris">RECIPE STUDIO</span>
+                <h1 class="chef_titulo_seccion">Create New Recipe</h1>
+                <p style="font-size: 13px; color: #666;">Turn your culinary idea into a recipe your community can recreate.</p>
+            </div>
+
+            <!-- Título e Imagen -->
+            <div class="chef_fila_wireframe">
+                <div class="chef_caja_blanca" style="flex: 2;">
+                    <label class="chef_label_form">Recipe title</label>
+                    <input type="text" class="chef_input_form" value="Woodland Mushroom Risotto">
+                    
+                    <label class="chef_label_form" style="margin-top: 15px;">Category tags</label>
+                    <div style="display: flex; gap: 8px;">
+                        <span style="background: #1e3d2f; color: white; padding: 4px 10px; border-radius: 12px; font-size: 12px;">Main Course</span>
+                        <span style="background: #eee; padding: 4px 10px; border-radius: 12px; font-size: 12px;">Vegetarian</span>
+                    </div>
+                </div>
+                <div class="chef_caja_blanca" style="flex: 1; text-align: center; display: flex; flex-direction: column; justify-content: center; border: 2px dashed #ccc;">
+                    <i class="bx bx-image" style="font-size: 28px; color: #777;"></i>
+                    <p style="font-size: 12px; color: #666; margin-top: 5px;">Add cover image or video</p>
+                </div>
+            </div>
+
+            <!-- Ingredientes e Instrucciones -->
+            <div class="chef_fila_wireframe">
+                <div class="chef_caja_blanca chef_columna_mitad">
+                    <h3>Ingredients</h3>
+                    <table class="chef_tabla_wireframe">
+                        <tr><th>INGREDIENT</th><th>QUANTITY</th><th>COST</th></tr>
+                        <tr><td>Wild mushrooms</td><td>250g</td><td>$3.20</td></tr>
+                        <tr><td>Arborio rice</td><td>180g</td><td>$1.40</td></tr>
+                        <tr><td>Vegetable stock</td><td>600ml</td><td>$0.85</td></tr>
+                    </table>
+                </div>
+
+                <div class="chef_caja_blanca chef_columna_mitad">
+                    <h3>Instructions</h3>
+                    <div class="chef_paso_instruccion">
+                        <p><strong>Step 1:</strong> Clean and slice the wild mushrooms. Warm the stock.</p>
+                    </div>  
+                    <div class="chef_paso_instruccion">
+                        <p><strong>Step 2:</strong> Toast the rice until pearly, add stock gradually.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipe Essentials -->
+            <div class="chef_caja_blanca">
+                <span class="chef_subtitulo_gris">FINISHING DETAILS</span>
+                <h3 style="margin-bottom: 10px; font-size: 16px;">Recipe essentials</h3>
+                <div style="display: flex; gap: 20px; font-size: 13px;">
+                    <div><strong>Total estimated budget:</strong> $5.45</div>
+                    <div><strong>Preparation time:</strong> 45 minutes</div>
+                </div>
+            </div>
+
+            <div class="chef_acciones_pie">
+                <button class="chef_btn_secundario">Save Draft</button>
+                <button class="chef_btn_primario">Publish Recipe</button>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
