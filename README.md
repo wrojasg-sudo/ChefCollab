@@ -56,3 +56,75 @@ Los commits tendrán mensajes claros que describan los cambios realizados, por e
 - `style: ajustar estilos de navegación`
 
 Los cambios se revisarán e integrarán en las ramas correspondientes antes de actualizar la versión estable.
+
+## 6. Funcionalidades implementadas
+
+Buscador de recetas: filtra recetas mientras el usuario escribe y muestra un mensaje cuando no encuentra resultados.
+
+Creación de recetas: permite ingresar un título, seleccionar categorías y simular la publicación de una receta.
+
+Validación de recetas: permite revisar las recetas creadas, aprobarlas, solicitar cambios y eliminarlas.
+
+Planificador de menú semanal: permite editar el presupuesto, autocompletar el menú, marcar compras y exportar la lista de compras a un archivo de texto.
+
+Retos y ranking: permite participar en retos, consultar el ranking y simular el progreso personal.
+
+Detalle de receta: permite modificar las porciones, recalcular ingredientes y costos, valorar recetas y cambiar el estado de favoritos.
+
+## 7.  Cómo ejecutar el proyecto
+
+1 - Descargue o clone el repositorio de GitHub.
+
+2 - Extraiga los archivos si descargó el proyecto en formato ZIP.
+
+3 - Abra la carpeta del proyecto en Visual Studio Code o en otro editor de código.
+
+4 - Abra directamente en el navegador el archivo HTML de la funcionalidad que desea probar. Por ejemplo, buscador.html o retos.html.
+
+5 - También puede utilizar la extensión Live Server de Visual Studio Code para ejecutar las páginas en un servidor local.
+
+No es necesario instalar dependencias de JavaScript para ejecutar las funcionalidades implementadas.
+
+
+
+## 8. Estructura de archivos
+
+Proyecto Diseño/
+
+├── buscador.html
+
+├── detalle-receta.html
+
+├── Planificador.html
+
+├── receta-nueva.html
+
+├── retos.html
+
+├── validacion-recetas.html
+
+├── README.md
+
+├── README_JS.md
+
+├── src/
+
+│   └── main.js
+
+└── Style/
+
+    ├── estilos.css
+    
+    └── detalle-receta.css
+
+## 9.Organización de JavaScript
+
+El archivo principal de JavaScript es src/main.js. Contiene las funciones que controlan las interacciones de las páginas.
+
+El código utiliza el evento DOMContentLoaded para inicializar las funcionalidades correspondientes a cada página y emplea eventos como click e input, además de manipular el DOM para actualizar los elementos de la interfaz.
+
+El archivo README_JS.md contiene documentación adicional sobre las funcionalidades implementadas.
+
+## 10. Almacenamiento de datos
+
+Se utiliza localStorage para simular la persistencia de las recetas creadas y compartir sus estados entre las páginas de creación y validación. Los datos se almacenan localmente en el navegador utilizado.
